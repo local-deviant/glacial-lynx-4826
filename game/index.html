@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FROSTLINE — Aurora Curling Club</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="toolbar">
+    <button id="btn-help" type="button">Help (H)</button>
+    <button id="btn-pause" type="button">Pause (P)</button>
+    <button id="btn-mute" type="button">Sound (M)</button>
+    <button id="btn-restart" type="button">Restart</button>
+  </div>
+
+  <section id="menu" class="overlay">
+    <h1>FROSTLINE</h1>
+    <p class="subtitle">Aurora Curling Club</p>
+    <p class="blurb">Eight stones each. Draw behind the guard, peel the centre,
+      take out shot stone — and mind the hammer, because last stone wins ends.
+      Sweep hard to hold the line; the turn does the bending.</p>
+    <div class="options">
+      <label>Match
+        <select id="opt-mode">
+          <option value="ai" selected>You vs the Ember skip (AI)</option>
+          <option value="2p">Two players, one sheet</option>
+        </select>
+      </label>
+      <label>Skip strength
+        <select id="opt-difficulty">
+          <option value="club">Club</option>
+          <option value="pro" selected>Pro</option>
+          <option value="champion">Champion</option>
+        </select>
+      </label>
+      <label>Ends
+        <select id="opt-ends">
+          <option value="4">4 ends</option>
+          <option value="6" selected>6 ends</option>
+          <option value="8">8 ends</option>
+        </select>
+      </label>
+    </div>
+    <button id="btn-start" type="button" class="primary">Take the ice</button>
+    <p class="keys">Mouse aim · wheel weight · A/D turn · click to deliver ·
+      hold mouse or Space to sweep</p>
+  </section>
+
+  <section id="help" class="overlay hidden">
+    <h2>How to play</h2>
+    <ul>
+      <li><strong>Aim</strong> the skip's broom with the mouse (or arrow keys).
+        The dotted line bends with your turn and the ghost shows where the
+        weight will stop the stone.</li>
+      <li><strong>Weight</strong> with the wheel or ↑/↓. Presets: <strong>1</strong> draw,
+        <strong>2</strong> guard, <strong>3</strong> take-out.</li>
+      <li><strong>Turn</strong> with A/D — the stone curls toward the turn as it slows.</li>
+      <li><strong>Deliver</strong> with a click or Enter, then <strong>sweep</strong> by holding
+        the mouse or Space: a swept stone runs farther and curls less.</li>
+      <li>Only the team with the closest stone scores, one point per stone
+        closer than the opponent's best. The scoring team gives up the
+        <strong>hammer</strong> (last stone); a blank end keeps it.</li>
+      <li>A stone that stops short of the <strong>hog line</strong> without touching
+        anything is removed. Early in an end, guards in the
+        <strong>free guard zone</strong> cannot be removed from play.</li>
+    </ul>
+    <button id="btn-close-help" type="button" class="primary">Back to the sheet</button>
+  </section>
+
+  <section id="pause" class="overlay hidden">
+    <h2>Paused</h2>
+    <p class="blurb">The ice will keep. Stones, score and hammer are held exactly as they are.</p>
+    <button id="btn-resume" type="button" class="primary">Resume</button>
+  </section>
+
+  <section id="summary" class="overlay hidden">
+    <h2 id="summary-title">End counted</h2>
+    <p id="summary-body" class="blurb"></p>
+    <button id="btn-continue" type="button" class="primary">Next end</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
